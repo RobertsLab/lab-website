@@ -1,0 +1,98 @@
+---
+title: "The Proposal That Didn't Get Funded, and the Tool It Described"
+description: "In 2014 we proposed a website where anyone could ask plain-English questions of shellfish genomic data. In 2026 it exists."
+author:
+  - name: Steven Roberts
+    url: https://sr320.github.io/
+    orcid: 0000-0001-8302-1138
+    affiliation: Professor, UW - School of Aquatic and Fishery Sciences
+    affiliation-url: https://robertslab.info
+date: 12-16-2026
+categories: [aquaculture, oyster, bioinformatics, open science, AREE]
+image: then-now.png
+draft: false # setting this to `true` will prevent your post from appearing on your listing page until you're ready!
+---
+
+In 2014 we sent USDA a proposal to build a website that would pull scattered genomic data for aquaculture species into one place and let people question it in plain English. It was a resubmission, revised after a first round of reviews in 2013. It was not funded.
+
+Twelve years later, much of what it described is online as [AREE, the Aquaculture Resilience Evidence Engine](https://sr320.github.io/AREE/). I went back to the old narrative, and the figures line up with the live site better than I expected.
+
+## The idea in 2014
+
+![Figure 1 of the 2014 proposal: tables feed a web-based platform, biological questions become queries, and queries return answers.](2014-fig1-concept.png){fig-alt="Schematic with orange data tables feeding a purple web-based platform, a yellow query arrow leading to answers, and a speech bubble listing example biological questions such as what gene expression patterns are associated with growth."}
+
+The goal, as we wrote it, was "to create a web-based framework for aggregating and querying the increasing amount of genomic and phenotypic data in a powerful, yet simple and user-friendly manner."
+
+The motivation came from our own bench. Mackenzie Gavery was working on DNA methylation in oysters and wanted to know what percentage of cytosines are methylated per gene. With the tools of the day that took 17 steps and a lot of moving files between systems. Dan Halperin at the UW eScience Institute rebuilt it in SQLShare, a web-based query service developed there, and got it down to 5.
+
+The proposal would have extended that approach to Pacific oyster, rainbow trout, and channel catfish. Bill Howe and Dan Halperin brought the computer science, and Eric Peatman (Auburn) and Mohamed Salem (Middle Tennessee State) brought the catfish and trout communities.
+
+## Then and now
+
+### Getting the data in one place
+
+Our first objective was to aggregate the data. We planned to link everything through the genome: expression, genetic variation, and epigenetic features on one side, annotation on the other.
+
+![Figure 3 of the 2014 proposal: the data types we wanted to connect through the genome.](2014-fig3-data-tables.png){fig-alt="Schematic showing static annotation tables above and dynamic data tables for gene expression, genetic variation and epigenetic features below, all linked to a central genome bar."}
+
+AREE does this for public studies of how shellfish respond to stress and disease. Gene identifiers are mapped to a common reference for each species, so results from different labs can sit in the same table. As of December 15, 2026, it had registered 73 real studies and held just over 6.1 million evidence records from 58 of them, covering RNA-seq, DNA methylation, and proteomics.
+
+![The AREE dashboard on December 15, 2026. Counts change as studies are added.](aree-dashboard.png){fig-alt="AREE progress page with tiles showing 73 real studies, 180 of 214 comparisons harmonized, 6,122,586 evidence records and 11,186 high-priority candidates."}
+
+### A question on top, SQL underneath
+
+This is the part of the proposal I like best. Someone comfortable with SQL would write a query template once. Everyone else would see an English sentence with a few choices to pick from.
+
+![Figures 5 (top) and 4 (bottom) of the 2014 proposal: an English sentence with selectable options, and the SQL template behind it.](2014-fig4-5-template.png){fig-alt="An English sentence reading Compute the CG ratio for each methylated, each unmethylated, or each and every gene, scaling by a factor of 1, 2 or 5, shown above the SQL query template it represents."}
+
+AREE's [Explore page](https://sr320.github.io/AREE/explore.html) has a close relative. Pick an example such as "Genes significant in ≥3 real studies" and it fills in the SQL, which you can run as is or edit. The query runs inside your own browser, so there is no database server to set up or log in to.
+
+![The SQL tab in AREE: choose a question, see the query, get a table.](aree-sql.png){fig-alt="AREE SQL tab with an example question selected, the corresponding SQL query in an editable box, a run button, and a table of resulting genes."}
+
+### Just asking
+
+We also listed the kinds of questions people should be able to ask. The blue text marks the parts a user could swap.
+
+![Figure 6 of the 2014 proposal: example questions.](2014-fig6-questions.png){fig-alt="List of example questions including which genes are expressed in the gill but not the mantle, and which genetic markers are associated with fast growth, with swappable terms underlined in blue."}
+
+In 2014, every one of those sentences needed a person to write the query behind it. On [Ask AREE](https://sr320.github.io/AREE/ask.html) you type your own question. A language model (Claude) picks the queries, runs them against AREE's tables, and cites the studies it used. You can open each answer to see every query and what came back. That matters, because a model can misread a table, so check anything you plan to rely on.
+
+![Ask AREE. The suggested questions would have fit in the 2014 figure.](aree-ask.png){fig-alt="Ask AREE chat page with suggested questions such as which genes are significant for thermal tolerance in more than one study, and a text box for entering a question."}
+
+### Seeing the answer
+
+The second objective was visualization, built on VizDeck, another eScience project. It dealt you a "hand" of small charts from your data, and you kept the useful ones for a dashboard.
+
+![Figure 2 of the 2014 proposal: VizDeck's hand of charts (left) and an assembled dashboard (right).](2014-fig2-vizdeck.png){fig-alt="Grid of thumbnail charts on the left with one being selected, and a four-panel interactive dashboard of gene expression scatter and line plots on the right."}
+
+AREE is more modest here. It doesn't suggest charts. Look up a gene, though, and it plots that gene's result in every comparison where it was measured, including the ones that disagree.
+
+![One hard clam gene, a peptidoglycan-recognition protein, across six studies. Filled points have an adjusted p ≤ 0.05.](aree-gene-lookup.png){fig-alt="AREE gene lookup for gene 128545863 showing effect sizes from 11 comparisons in six ocean acidification and salinity studies, three of them statistically significant."}
+
+## What changed
+
+The 2014 plan was three years of work for teams at three universities, and much of it was software we would have had to write. AREE's first commit was on July 6, 2026, and the site was running within months.
+
+A few things made that possible:
+
+-   **The database moved into the browser.** DuckDB can query compressed files on an ordinary static website.
+-   **Language models can turn a question into a query.** In 2014 we were going to curate those translations by hand.
+-   **AI coding tools** let a small group build and test software that used to need a development team.
+-   **There is far more public data.** The Pacific oyster genome was two years old when we wrote the proposal. Most of the studies in AREE didn't exist yet.
+
+## What is still hard
+
+The interface got easy. The data did not. Someone still has to work out what each study measured, which samples are controls, and whether "tolerant" means the same thing in two papers. The 2014 proposal called this semantic integration and warned that it is rarely complete. That still holds.
+
+AREE also isn't everything we proposed. It covers oysters, mussels, and clams, but not trout or catfish. It has no genetic variation data, and you can't upload your own tables and start querying. It is also narrower by design, focused on resilience. And what it returns are statistical associations, not validated biomarkers.
+
+I would have liked to build this in 2014. But the idea held up, and an unfunded proposal turned out to be a pretty good design document.
+
+## Try it
+
+-   Ask a question: <https://sr320.github.io/AREE/ask.html>
+-   Browse the evidence: <https://sr320.github.io/AREE/explore.html>
+-   See the code: <https://github.com/sr320/AREE>
+-   Read more about how it works: [Introducing AREE](../../sr320-aree/index.qmd)
+
+If there is a question you wanted to ask in 2014, or a dataset we should add, let us know.

@@ -9,14 +9,148 @@
 <link>https://robertslab.info/posts.html</link>
 <atom:link href="https://robertslab.info/posts.xml" rel="self" type="application/rss+xml"/>
 <description></description>
-<generator>quarto-1.9.38</generator>
-<lastBuildDate>Sat, 31 Oct 2026 04:00:00 GMT</lastBuildDate>
+<generator>quarto-1.6.40</generator>
+<lastBuildDate>Wed, 16 Dec 2026 08:00:00 GMT</lastBuildDate>
+<item>
+  <title>The Proposal That Didn’t Get Funded, and the Tool It Described</title>
+  <dc:creator>Steven Roberts</dc:creator>
+  <link>https://robertslab.info/posts/frontpage/sr320-genomictools-2014/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>In 2014 we sent USDA a proposal to build a website that would pull scattered genomic data for aquaculture species into one place and let people question it in plain English. It was a resubmission, revised after a first round of reviews in 2013. It was not funded.</p>
+<p>Twelve years later, much of what it described is online as <a href="https://sr320.github.io/AREE/">AREE, the Aquaculture Resilience Evidence Engine</a>. I went back to the old narrative, and the figures line up with the live site better than I expected.</p>
+<section id="the-idea-in-2014" class="level2">
+<h2 class="anchored" data-anchor-id="the-idea-in-2014">The idea in 2014</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/2014-fig1-concept.png" class="img-fluid figure-img" alt="Schematic with orange data tables feeding a purple web-based platform, a yellow query arrow leading to answers, and a speech bubble listing example biological questions such as what gene expression patterns are associated with growth."></p>
+<figcaption>Figure 1 of the 2014 proposal: tables feed a web-based platform, biological questions become queries, and queries return answers.</figcaption>
+</figure>
+</div>
+<p>The goal, as we wrote it, was “to create a web-based framework for aggregating and querying the increasing amount of genomic and phenotypic data in a powerful, yet simple and user-friendly manner.”</p>
+<p>The motivation came from our own bench. Mackenzie Gavery was working on DNA methylation in oysters and wanted to know what percentage of cytosines are methylated per gene. With the tools of the day that took 17 steps and a lot of moving files between systems. Dan Halperin at the UW eScience Institute rebuilt it in SQLShare, a web-based query service developed there, and got it down to 5.</p>
+<p>The proposal would have extended that approach to Pacific oyster, rainbow trout, and channel catfish. Bill Howe and Dan Halperin brought the computer science, and Eric Peatman (Auburn) and Mohamed Salem (Middle Tennessee State) brought the catfish and trout communities.</p>
+</section>
+<section id="then-and-now" class="level2">
+<h2 class="anchored" data-anchor-id="then-and-now">Then and now</h2>
+<section id="getting-the-data-in-one-place" class="level3">
+<h3 class="anchored" data-anchor-id="getting-the-data-in-one-place">Getting the data in one place</h3>
+<p>Our first objective was to aggregate the data. We planned to link everything through the genome: expression, genetic variation, and epigenetic features on one side, annotation on the other.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/2014-fig3-data-tables.png" class="img-fluid figure-img" alt="Schematic showing static annotation tables above and dynamic data tables for gene expression, genetic variation and epigenetic features below, all linked to a central genome bar."></p>
+<figcaption>Figure 3 of the 2014 proposal: the data types we wanted to connect through the genome.</figcaption>
+</figure>
+</div>
+<p>AREE does this for public studies of how shellfish respond to stress and disease. Gene identifiers are mapped to a common reference for each species, so results from different labs can sit in the same table. As of December 15, 2026, it had registered 73 real studies and held just over 6.1 million evidence records from 58 of them, covering RNA-seq, DNA methylation, and proteomics.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/aree-dashboard.png" class="img-fluid figure-img" alt="AREE progress page with tiles showing 73 real studies, 180 of 214 comparisons harmonized, 6,122,586 evidence records and 11,186 high-priority candidates."></p>
+<figcaption>The AREE dashboard on December 15, 2026. Counts change as studies are added.</figcaption>
+</figure>
+</div>
+</section>
+<section id="a-question-on-top-sql-underneath" class="level3">
+<h3 class="anchored" data-anchor-id="a-question-on-top-sql-underneath">A question on top, SQL underneath</h3>
+<p>This is the part of the proposal I like best. Someone comfortable with SQL would write a query template once. Everyone else would see an English sentence with a few choices to pick from.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/2014-fig4-5-template.png" class="img-fluid figure-img" alt="An English sentence reading Compute the CG ratio for each methylated, each unmethylated, or each and every gene, scaling by a factor of 1, 2 or 5, shown above the SQL query template it represents."></p>
+<figcaption>Figures 5 (top) and 4 (bottom) of the 2014 proposal: an English sentence with selectable options, and the SQL template behind it.</figcaption>
+</figure>
+</div>
+<p>AREE’s <a href="https://sr320.github.io/AREE/explore.html">Explore page</a> has a close relative. Pick an example such as “Genes significant in ≥3 real studies” and it fills in the SQL, which you can run as is or edit. The query runs inside your own browser, so there is no database server to set up or log in to.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/aree-sql.png" class="img-fluid figure-img" alt="AREE SQL tab with an example question selected, the corresponding SQL query in an editable box, a run button, and a table of resulting genes."></p>
+<figcaption>The SQL tab in AREE: choose a question, see the query, get a table.</figcaption>
+</figure>
+</div>
+</section>
+<section id="just-asking" class="level3">
+<h3 class="anchored" data-anchor-id="just-asking">Just asking</h3>
+<p>We also listed the kinds of questions people should be able to ask. The blue text marks the parts a user could swap.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/2014-fig6-questions.png" class="img-fluid figure-img" alt="List of example questions including which genes are expressed in the gill but not the mantle, and which genetic markers are associated with fast growth, with swappable terms underlined in blue."></p>
+<figcaption>Figure 6 of the 2014 proposal: example questions.</figcaption>
+</figure>
+</div>
+<p>In 2014, every one of those sentences needed a person to write the query behind it. On <a href="https://sr320.github.io/AREE/ask.html">Ask AREE</a> you type your own question. A language model (Claude) picks the queries, runs them against AREE’s tables, and cites the studies it used. You can open each answer to see every query and what came back. That matters, because a model can misread a table, so check anything you plan to rely on.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/aree-ask.png" class="img-fluid figure-img" alt="Ask AREE chat page with suggested questions such as which genes are significant for thermal tolerance in more than one study, and a text box for entering a question."></p>
+<figcaption>Ask AREE. The suggested questions would have fit in the 2014 figure.</figcaption>
+</figure>
+</div>
+</section>
+<section id="seeing-the-answer" class="level3">
+<h3 class="anchored" data-anchor-id="seeing-the-answer">Seeing the answer</h3>
+<p>The second objective was visualization, built on VizDeck, another eScience project. It dealt you a “hand” of small charts from your data, and you kept the useful ones for a dashboard.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/2014-fig2-vizdeck.png" class="img-fluid figure-img" alt="Grid of thumbnail charts on the left with one being selected, and a four-panel interactive dashboard of gene expression scatter and line plots on the right."></p>
+<figcaption>Figure 2 of the 2014 proposal: VizDeck’s hand of charts (left) and an assembled dashboard (right).</figcaption>
+</figure>
+</div>
+<p>AREE is more modest here. It doesn’t suggest charts. Look up a gene, though, and it plots that gene’s result in every comparison where it was measured, including the ones that disagree.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/aree-gene-lookup.png" class="img-fluid figure-img" alt="AREE gene lookup for gene 128545863 showing effect sizes from 11 comparisons in six ocean acidification and salinity studies, three of them statistically significant."></p>
+<figcaption>One hard clam gene, a peptidoglycan-recognition protein, across six studies. Filled points have an adjusted p ≤ 0.05.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="what-changed" class="level2">
+<h2 class="anchored" data-anchor-id="what-changed">What changed</h2>
+<p>The 2014 plan was three years of work for teams at three universities, and much of it was software we would have had to write. AREE’s first commit was on July 6, 2026, and the site was running within months.</p>
+<p>A few things made that possible:</p>
+<ul>
+<li><strong>The database moved into the browser.</strong> DuckDB can query compressed files on an ordinary static website.</li>
+<li><strong>Language models can turn a question into a query.</strong> In 2014 we were going to curate those translations by hand.</li>
+<li><strong>AI coding tools</strong> let a small group build and test software that used to need a development team.</li>
+<li><strong>There is far more public data.</strong> The Pacific oyster genome was two years old when we wrote the proposal. Most of the studies in AREE didn’t exist yet.</li>
+</ul>
+</section>
+<section id="what-is-still-hard" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-still-hard">What is still hard</h2>
+<p>The interface got easy. The data did not. Someone still has to work out what each study measured, which samples are controls, and whether “tolerant” means the same thing in two papers. The 2014 proposal called this semantic integration and warned that it is rarely complete. That still holds.</p>
+<p>AREE also isn’t everything we proposed. It covers oysters, mussels, and clams, but not trout or catfish. It has no genetic variation data, and you can’t upload your own tables and start querying. It is also narrower by design, focused on resilience. And what it returns are statistical associations, not validated biomarkers.</p>
+<p>I would have liked to build this in 2014. But the idea held up, and an unfunded proposal turned out to be a pretty good design document.</p>
+</section>
+<section id="try-it" class="level2">
+<h2 class="anchored" data-anchor-id="try-it">Try it</h2>
+<ul>
+<li>Ask a question: <a href="https://sr320.github.io/AREE/ask.html" class="uri">https://sr320.github.io/AREE/ask.html</a></li>
+<li>Browse the evidence: <a href="https://sr320.github.io/AREE/explore.html" class="uri">https://sr320.github.io/AREE/explore.html</a></li>
+<li>See the code: <a href="https://github.com/sr320/AREE" class="uri">https://github.com/sr320/AREE</a></li>
+<li>Read more about how it works: <a href="../../../posts/sr320-aree/index.html">Introducing AREE</a></li>
+</ul>
+<p>If there is a question you wanted to ask in 2014, or a dataset we should add, let us know.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>aquaculture</category>
+  <category>oyster</category>
+  <category>bioinformatics</category>
+  <category>open science</category>
+  <category>AREE</category>
+  <guid>https://robertslab.info/posts/frontpage/sr320-genomictools-2014/</guid>
+  <pubDate>Wed, 16 Dec 2026 08:00:00 GMT</pubDate>
+  <media:content url="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/then-now.png" medium="image" type="image/png" height="81" width="144"/>
+</item>
 <item>
   <title>Introducing AREE: Turning Scattered Oyster Data into Resilience Evidence</title>
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/sr320-aree/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -76,7 +210,7 @@
   <category>open science</category>
   <category>resilience</category>
   <guid>https://robertslab.info/posts/sr320-aree/</guid>
-  <pubDate>Sat, 31 Oct 2026 04:00:00 GMT</pubDate>
+  <pubDate>Sat, 31 Oct 2026 07:00:00 GMT</pubDate>
   <media:content url="https://robertslab.info/posts/sr320-aree/aree-layers.png" medium="image" type="image/png" height="45" width="144"/>
 </item>
 <item>
@@ -84,7 +218,6 @@
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/frontpage/sr320-epi-intelligence/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -174,7 +307,7 @@
   <category>DNA methylation</category>
   <category>marine invertebrates</category>
   <guid>https://robertslab.info/posts/frontpage/sr320-epi-intelligence/</guid>
-  <pubDate>Sat, 31 Oct 2026 04:00:00 GMT</pubDate>
+  <pubDate>Sat, 31 Oct 2026 07:00:00 GMT</pubDate>
   <media:content url="https://robertslab.info/posts/frontpage/sr320-epi-intelligence/fig1-mechanisms.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -182,7 +315,6 @@
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/frontpage/sr320-crandall-pycno/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -217,7 +349,7 @@
   <category>disease</category>
   <category>transcriptomics</category>
   <guid>https://robertslab.info/posts/frontpage/sr320-crandall-pycno/</guid>
-  <pubDate>Wed, 23 Sep 2026 04:00:00 GMT</pubDate>
+  <pubDate>Wed, 23 Sep 2026 07:00:00 GMT</pubDate>
   <media:content url="https://robertslab.info/posts/frontpage/sr320-crandall-pycno/images/pca.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -225,7 +357,6 @@
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/frontpage/sr320-pink-peerj/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -255,7 +386,7 @@
   <category>resazurin</category>
   <category>methods</category>
   <guid>https://robertslab.info/posts/frontpage/sr320-pink-peerj/</guid>
-  <pubDate>Mon, 03 Aug 2026 04:00:00 GMT</pubDate>
+  <pubDate>Mon, 03 Aug 2026 07:00:00 GMT</pubDate>
   <media:content url="https://robertslab.info/posts/frontpage/sr320-pink-peerj/images/resazurin-assay.jpeg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -263,7 +394,6 @@
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/frontpage/sr320-deep-dive/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -288,15 +418,14 @@
   <category>coral</category>
   <category>epigenetics</category>
   <guid>https://robertslab.info/posts/frontpage/sr320-deep-dive/</guid>
-  <pubDate>Wed, 08 Jul 2026 04:00:00 GMT</pubDate>
+  <pubDate>Wed, 08 Jul 2026 07:00:00 GMT</pubDate>
   <media:content url="https://robertslab.info/posts/frontpage/sr320-deep-dive/images/clipboard-2802948026.png" medium="image" type="image/png" height="109" width="144"/>
 </item>
 <item>
   <title>Four Undergrads, Four Home Runs: A Spring Highlight Reel</title>
   <dc:creator>Steven Roberts</dc:creator>
-  <link>https://robertslab.info/posts/frontpage/sr320-spring-undergrads/</link>
+  <link>https://robertslab.info/posts/sr320-spring-undergrads/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -342,8 +471,8 @@
   <category>sea star</category>
   <category>oyster</category>
   <category>research</category>
-  <guid>https://robertslab.info/posts/frontpage/sr320-spring-undergrads/</guid>
-  <pubDate>Thu, 11 Jun 2026 04:00:00 GMT</pubDate>
+  <guid>https://robertslab.info/posts/sr320-spring-undergrads/</guid>
+  <pubDate>Thu, 11 Jun 2026 07:00:00 GMT</pubDate>
   <media:content url="https://robertslab.info/img/lab-photo-20250213-edited-SJW-01.JPG" medium="image"/>
 </item>
 <item>
@@ -351,7 +480,6 @@
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/sr320-celeste/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -382,7 +510,7 @@
   <category>tunicate</category>
   <category>cell</category>
   <guid>https://robertslab.info/posts/sr320-celeste/</guid>
-  <pubDate>Thu, 19 Mar 2026 04:00:00 GMT</pubDate>
+  <pubDate>Thu, 19 Mar 2026 07:00:00 GMT</pubDate>
   <media:content url="http://gannet.fish.washington.edu/seashell/snaps/2026-03-18_18-11-07.png" medium="image" type="image/png"/>
 </item>
 <item>
@@ -390,7 +518,6 @@
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/frontpage/sr320-escience/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -465,7 +592,7 @@
   <category>machine learning</category>
   <category>ai</category>
   <guid>https://robertslab.info/posts/frontpage/sr320-escience/</guid>
-  <pubDate>Thu, 12 Mar 2026 04:00:00 GMT</pubDate>
+  <pubDate>Thu, 12 Mar 2026 07:00:00 GMT</pubDate>
   <media:content url="http://gannet.fish.washington.edu/seashell/snaps/Monosnap_Image_2026-03-12_19-26-38.png" medium="image" type="image/png"/>
 </item>
 <item>
@@ -473,7 +600,6 @@
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/sr320-crab/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -580,7 +706,7 @@
   <category>crab</category>
   <category>acidification</category>
   <guid>https://robertslab.info/posts/sr320-crab/</guid>
-  <pubDate>Wed, 25 Feb 2026 05:00:00 GMT</pubDate>
+  <pubDate>Wed, 25 Feb 2026 08:00:00 GMT</pubDate>
   <media:content url="http://gannet.fish.washington.edu/seashell/snaps/Monosnap_Image_2026-02-25_09-08-12.png" medium="image" type="image/png"/>
 </item>
 <item>
@@ -588,7 +714,6 @@
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/sr320-epiaqua/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -626,7 +751,7 @@
   <category>education</category>
   <category>aquaculture</category>
   <guid>https://robertslab.info/posts/sr320-epiaqua/</guid>
-  <pubDate>Fri, 30 Jan 2026 05:00:00 GMT</pubDate>
+  <pubDate>Fri, 30 Jan 2026 08:00:00 GMT</pubDate>
   <media:content url="http://gannet.fish.washington.edu/seashell/snaps/Monosnap_Image_2026-01-30_11-26-05.png" medium="image" type="image/png"/>
 </item>
 <item>
@@ -634,7 +759,6 @@
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/sr320-polyic/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -717,7 +841,7 @@
   <category>oyster</category>
   <category>aquaculture</category>
   <guid>https://robertslab.info/posts/sr320-polyic/</guid>
-  <pubDate>Sun, 11 Jan 2026 05:00:00 GMT</pubDate>
+  <pubDate>Sun, 11 Jan 2026 08:00:00 GMT</pubDate>
   <media:content url="https://robertslab.info/posts/sr320-polyic/plot.png" medium="image" type="image/png" height="98" width="144"/>
 </item>
 <item>
@@ -725,7 +849,6 @@
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/sr320-mother/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -821,7 +944,7 @@ It also resonates with ongoing efforts to integrate <strong>epigenetic and physi
   <category>clam</category>
   <category>aquaculture</category>
   <guid>https://robertslab.info/posts/sr320-mother/</guid>
-  <pubDate>Thu, 13 Nov 2025 05:00:00 GMT</pubDate>
+  <pubDate>Thu, 13 Nov 2025 08:00:00 GMT</pubDate>
   <media:content url="http://gannet.fish.washington.edu/seashell/snaps/2025-11-11_05-31-13.png" medium="image" type="image/png"/>
 </item>
 <item>
@@ -829,7 +952,6 @@ It also resonates with ongoing efforts to integrate <strong>epigenetic and physi
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/sr320-pink/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -880,7 +1002,7 @@ It also resonates with ongoing efforts to integrate <strong>epigenetic and physi
   <category>aquaculture</category>
   <category>resazurin</category>
   <guid>https://robertslab.info/posts/sr320-pink/</guid>
-  <pubDate>Tue, 11 Nov 2025 05:00:00 GMT</pubDate>
+  <pubDate>Tue, 11 Nov 2025 08:00:00 GMT</pubDate>
   <media:content url="http://gannet.fish.washington.edu/seashell/snaps/2025-11-11_05-14-47.png" medium="image" type="image/png"/>
 </item>
 <item>
@@ -888,7 +1010,6 @@ It also resonates with ongoing efforts to integrate <strong>epigenetic and physi
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/sr320-pgc/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -972,7 +1093,7 @@ It also resonates with ongoing efforts to integrate <strong>epigenetic and physi
   <category>primordial germ cell</category>
   <category>scRNAseq</category>
   <guid>https://robertslab.info/posts/sr320-pgc/</guid>
-  <pubDate>Mon, 27 Oct 2025 04:00:00 GMT</pubDate>
+  <pubDate>Mon, 27 Oct 2025 07:00:00 GMT</pubDate>
   <media:content url="http://gannet.fish.washington.edu/seashell/snaps/Monosnap_Image_2025-10-27_10-07-36.png" medium="image" type="image/png"/>
 </item>
 <item>
@@ -980,7 +1101,6 @@ It also resonates with ongoing efforts to integrate <strong>epigenetic and physi
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/sr320-earthlab-intertidal/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -1023,7 +1143,7 @@ It also resonates with ongoing efforts to integrate <strong>epigenetic and physi
   <category>earthlab</category>
   <category>intertidal</category>
   <guid>https://robertslab.info/posts/sr320-earthlab-intertidal/</guid>
-  <pubDate>Fri, 26 Sep 2025 04:00:00 GMT</pubDate>
+  <pubDate>Fri, 26 Sep 2025 07:00:00 GMT</pubDate>
   <media:content url="http://gannet.fish.washington.edu/seashell/snaps/Monosnap_The_Golden_Hour_-_a_geolocated_audio_walk_by_Intertidal_Innovators_on_ECHOES_2024-08-19_12-50-25.png" medium="image" type="image/png"/>
 </item>
 <item>
@@ -1031,7 +1151,6 @@ It also resonates with ongoing efforts to integrate <strong>epigenetic and physi
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/sr320-metab/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -1076,7 +1195,7 @@ It also resonates with ongoing efforts to integrate <strong>epigenetic and physi
   <category>metabolomics</category>
   <category>lipidomics</category>
   <guid>https://robertslab.info/posts/sr320-metab/</guid>
-  <pubDate>Wed, 24 Sep 2025 04:00:00 GMT</pubDate>
+  <pubDate>Wed, 24 Sep 2025 07:00:00 GMT</pubDate>
   <media:content url="http://gannet.fish.washington.edu/seashell/snaps/2025-09-24_10-52-23.png" medium="image" type="image/png"/>
 </item>
 <item>
@@ -1084,7 +1203,6 @@ It also resonates with ongoing efforts to integrate <strong>epigenetic and physi
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/sr320-sormi/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -1131,7 +1249,7 @@ It also resonates with ongoing efforts to integrate <strong>epigenetic and physi
   <category>aquaculture</category>
   <category>stress</category>
   <guid>https://robertslab.info/posts/sr320-sormi/</guid>
-  <pubDate>Fri, 05 Sep 2025 04:00:00 GMT</pubDate>
+  <pubDate>Fri, 05 Sep 2025 07:00:00 GMT</pubDate>
   <media:content url="http://gannet.fish.washington.edu/seashell/snaps/Monosnap_SR_PSI_WRAC_2025_Full_Proposal_Draft_2025-09-06_06-42-09.png" medium="image" type="image/png"/>
 </item>
 <item>
@@ -1139,7 +1257,6 @@ It also resonates with ongoing efforts to integrate <strong>epigenetic and physi
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/sr320-sablefish/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -1184,7 +1301,7 @@ It also resonates with ongoing efforts to integrate <strong>epigenetic and physi
   <category>aquaculture</category>
   <category>sterility</category>
   <guid>https://robertslab.info/posts/sr320-sablefish/</guid>
-  <pubDate>Mon, 14 Jul 2025 04:00:00 GMT</pubDate>
+  <pubDate>Mon, 14 Jul 2025 07:00:00 GMT</pubDate>
   <media:content url="http://gannet.fish.washington.edu/seashell/snaps/Monosnap_Yanagitsuru_et_al_SterilityInduction_dnd_BathImmersion_SablefishProofOfConcept_2025.pdf_2025-07-20_13-09-45.png" medium="image" type="image/png"/>
 </item>
 <item>
@@ -1192,7 +1309,6 @@ It also resonates with ongoing efforts to integrate <strong>epigenetic and physi
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/sr320-capstone/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -1227,54 +1343,8 @@ It also resonates with ongoing efforts to integrate <strong>epigenetic and physi
   <category>shellfish</category>
   <category>capstone</category>
   <guid>https://robertslab.info/posts/sr320-capstone/</guid>
-  <pubDate>Mon, 16 Jun 2025 04:00:00 GMT</pubDate>
+  <pubDate>Mon, 16 Jun 2025 07:00:00 GMT</pubDate>
   <media:content url="http://gannet.fish.washington.edu/seashell/snaps/2025-06-16_10-44-13.png" medium="image" type="image/png"/>
-</item>
-<item>
-  <title>Spotlight on Fellowship Success</title>
-  <dc:creator>Steven Roberts</dc:creator>
-  <link>https://robertslab.info/posts/sr320-fellowships/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p>We are proud to celebrate two exceptional students in our lab who have each recently received prestigious fellowships in recognition of their innovative research tackling the urgent challenges of climate change and biodiversity conservation.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="http://gannet.fish.washington.edu/seashell/snaps/Monosnap_lab-photo-20250213-edited-SJW-01.JPG_36302626_pixels_2025-06-11_18-26-37.png" class="img-fluid figure-img"></p>
-<figcaption>photo of fellows</figcaption>
-</figure>
-</div>
-<section id="zachary-bengtsson-nw-casc-fellow" class="level2">
-<h2 class="anchored" data-anchor-id="zachary-bengtsson-nw-casc-fellow">Zachary Bengtsson – NW CASC Fellow</h2>
-<p><a href="https://zbengt.github.io/notebook/">Zach</a> has been awarded a <strong>Northwest Climate Adaptation Science Center (NW CASC) Fellowship</strong>, joining a distinguished cohort of graduate researchers from institutions across the Northwest. His project, titled <em>Developing computational tools for genetic risk assessment of Olympia oyster (Ostrea lurida) populations in the Puget Sound</em>, focuses on advancing genetic tools that help guide the sustainable restoration of Washington’s native oyster.<br>
-</p>
-<p>Zach’s research integrates environmental drivers of local adaptation, hatchery management, and climate resilience to evaluate how restoration practices affect the genetic diversity of wild oyster populations. The selection committee praised his proposal for its clear relevance to stakeholder needs—highlighted by strong support from the Washington Department of Fish and Wildlife—and his deep commitment to co-produced, actionable science. His work will provide valuable tools for conservation managers as they balance ecological recovery with long-term resilience in Puget Sound estuaries.</p>
-</section>
-<section id="kathleen-durkin-smithsonian-fellow" class="level2">
-<h2 class="anchored" data-anchor-id="kathleen-durkin-smithsonian-fellow">Kathleen Durkin – Smithsonian Fellow</h2>
-<p><a href="https://shedurkin.github.io/Roberts-LabNotebook/">Kathleen</a> has received a fellowship to conduct groundbreaking research at the <strong>Smithsonian National Museum of Natural History</strong>, where she will pioneer the use of <strong>nanopore sequencing to map DNA methylation in archival coral specimens</strong>. Her project represents one of the first efforts to explore historical DNA methylation (hDNA) in invertebrates using museum collections.</p>
-<p>Drawing from coral samples that span over a century of collection history, Kathleen’s work will assess how epigenetic changes—particularly DNA methylation—can offer insights into coral stress responses and environmental resilience over time. By applying Oxford Nanopore Technology’s direct sequencing platform, she aims to overcome the limitations of traditional bisulfite sequencing in degraded DNA and establish a robust method for tracking historical epigenomic signatures.</p>
-<p>This innovative research will not only advance our understanding of coral adaptation during a period of unprecedented climate change but also expand the utility of natural history collections for modern genomic and conservation science.</p>
-<hr>
-<p>These fellowships reflect the drive and creativity that Zach and Kathleen bring to their work, and we are excited to watch their projects unfold over the coming year. Their success exemplifies the kind of interdisciplinary, forward-thinking science that will shape the future of marine conservation and climate adaptation.</p>
-<p>Please join us in congratulating Zachary and Kathleen on these outstanding achievements!</p>
-
-
-<!-- -->
-
-</section>
-
- ]]></description>
-  <category>epigenetics</category>
-  <category>genetics</category>
-  <category>climate</category>
-  <guid>https://robertslab.info/posts/sr320-fellowships/</guid>
-  <pubDate>Thu, 12 Jun 2025 04:00:00 GMT</pubDate>
-  <media:content url="http://gannet.fish.washington.edu/seashell/snaps/Monosnap_lab-photo-20250213-edited-SJW-01.JPG_36302626_pixels_2025-06-11_18-26-37.png" medium="image" type="image/png"/>
 </item>
 </channel>
 </rss>

@@ -9,14 +9,148 @@
 <link>https://robertslab.info/</link>
 <atom:link href="https://robertslab.info/index.xml" rel="self" type="application/rss+xml"/>
 <description></description>
-<generator>quarto-1.9.38</generator>
-<lastBuildDate>Sat, 31 Oct 2026 04:00:00 GMT</lastBuildDate>
+<generator>quarto-1.6.40</generator>
+<lastBuildDate>Wed, 16 Dec 2026 08:00:00 GMT</lastBuildDate>
+<item>
+  <title>The Proposal That Didn’t Get Funded, and the Tool It Described</title>
+  <dc:creator>Steven Roberts</dc:creator>
+  <link>https://robertslab.info/posts/frontpage/sr320-genomictools-2014/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>In 2014 we sent USDA a proposal to build a website that would pull scattered genomic data for aquaculture species into one place and let people question it in plain English. It was a resubmission, revised after a first round of reviews in 2013. It was not funded.</p>
+<p>Twelve years later, much of what it described is online as <a href="https://sr320.github.io/AREE/">AREE, the Aquaculture Resilience Evidence Engine</a>. I went back to the old narrative, and the figures line up with the live site better than I expected.</p>
+<section id="the-idea-in-2014" class="level2">
+<h2 class="anchored" data-anchor-id="the-idea-in-2014">The idea in 2014</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/2014-fig1-concept.png" class="img-fluid figure-img" alt="Schematic with orange data tables feeding a purple web-based platform, a yellow query arrow leading to answers, and a speech bubble listing example biological questions such as what gene expression patterns are associated with growth."></p>
+<figcaption>Figure 1 of the 2014 proposal: tables feed a web-based platform, biological questions become queries, and queries return answers.</figcaption>
+</figure>
+</div>
+<p>The goal, as we wrote it, was “to create a web-based framework for aggregating and querying the increasing amount of genomic and phenotypic data in a powerful, yet simple and user-friendly manner.”</p>
+<p>The motivation came from our own bench. Mackenzie Gavery was working on DNA methylation in oysters and wanted to know what percentage of cytosines are methylated per gene. With the tools of the day that took 17 steps and a lot of moving files between systems. Dan Halperin at the UW eScience Institute rebuilt it in SQLShare, a web-based query service developed there, and got it down to 5.</p>
+<p>The proposal would have extended that approach to Pacific oyster, rainbow trout, and channel catfish. Bill Howe and Dan Halperin brought the computer science, and Eric Peatman (Auburn) and Mohamed Salem (Middle Tennessee State) brought the catfish and trout communities.</p>
+</section>
+<section id="then-and-now" class="level2">
+<h2 class="anchored" data-anchor-id="then-and-now">Then and now</h2>
+<section id="getting-the-data-in-one-place" class="level3">
+<h3 class="anchored" data-anchor-id="getting-the-data-in-one-place">Getting the data in one place</h3>
+<p>Our first objective was to aggregate the data. We planned to link everything through the genome: expression, genetic variation, and epigenetic features on one side, annotation on the other.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/2014-fig3-data-tables.png" class="img-fluid figure-img" alt="Schematic showing static annotation tables above and dynamic data tables for gene expression, genetic variation and epigenetic features below, all linked to a central genome bar."></p>
+<figcaption>Figure 3 of the 2014 proposal: the data types we wanted to connect through the genome.</figcaption>
+</figure>
+</div>
+<p>AREE does this for public studies of how shellfish respond to stress and disease. Gene identifiers are mapped to a common reference for each species, so results from different labs can sit in the same table. As of December 15, 2026, it had registered 73 real studies and held just over 6.1 million evidence records from 58 of them, covering RNA-seq, DNA methylation, and proteomics.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/aree-dashboard.png" class="img-fluid figure-img" alt="AREE progress page with tiles showing 73 real studies, 180 of 214 comparisons harmonized, 6,122,586 evidence records and 11,186 high-priority candidates."></p>
+<figcaption>The AREE dashboard on December 15, 2026. Counts change as studies are added.</figcaption>
+</figure>
+</div>
+</section>
+<section id="a-question-on-top-sql-underneath" class="level3">
+<h3 class="anchored" data-anchor-id="a-question-on-top-sql-underneath">A question on top, SQL underneath</h3>
+<p>This is the part of the proposal I like best. Someone comfortable with SQL would write a query template once. Everyone else would see an English sentence with a few choices to pick from.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/2014-fig4-5-template.png" class="img-fluid figure-img" alt="An English sentence reading Compute the CG ratio for each methylated, each unmethylated, or each and every gene, scaling by a factor of 1, 2 or 5, shown above the SQL query template it represents."></p>
+<figcaption>Figures 5 (top) and 4 (bottom) of the 2014 proposal: an English sentence with selectable options, and the SQL template behind it.</figcaption>
+</figure>
+</div>
+<p>AREE’s <a href="https://sr320.github.io/AREE/explore.html">Explore page</a> has a close relative. Pick an example such as “Genes significant in ≥3 real studies” and it fills in the SQL, which you can run as is or edit. The query runs inside your own browser, so there is no database server to set up or log in to.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/aree-sql.png" class="img-fluid figure-img" alt="AREE SQL tab with an example question selected, the corresponding SQL query in an editable box, a run button, and a table of resulting genes."></p>
+<figcaption>The SQL tab in AREE: choose a question, see the query, get a table.</figcaption>
+</figure>
+</div>
+</section>
+<section id="just-asking" class="level3">
+<h3 class="anchored" data-anchor-id="just-asking">Just asking</h3>
+<p>We also listed the kinds of questions people should be able to ask. The blue text marks the parts a user could swap.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/2014-fig6-questions.png" class="img-fluid figure-img" alt="List of example questions including which genes are expressed in the gill but not the mantle, and which genetic markers are associated with fast growth, with swappable terms underlined in blue."></p>
+<figcaption>Figure 6 of the 2014 proposal: example questions.</figcaption>
+</figure>
+</div>
+<p>In 2014, every one of those sentences needed a person to write the query behind it. On <a href="https://sr320.github.io/AREE/ask.html">Ask AREE</a> you type your own question. A language model (Claude) picks the queries, runs them against AREE’s tables, and cites the studies it used. You can open each answer to see every query and what came back. That matters, because a model can misread a table, so check anything you plan to rely on.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/aree-ask.png" class="img-fluid figure-img" alt="Ask AREE chat page with suggested questions such as which genes are significant for thermal tolerance in more than one study, and a text box for entering a question."></p>
+<figcaption>Ask AREE. The suggested questions would have fit in the 2014 figure.</figcaption>
+</figure>
+</div>
+</section>
+<section id="seeing-the-answer" class="level3">
+<h3 class="anchored" data-anchor-id="seeing-the-answer">Seeing the answer</h3>
+<p>The second objective was visualization, built on VizDeck, another eScience project. It dealt you a “hand” of small charts from your data, and you kept the useful ones for a dashboard.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/2014-fig2-vizdeck.png" class="img-fluid figure-img" alt="Grid of thumbnail charts on the left with one being selected, and a four-panel interactive dashboard of gene expression scatter and line plots on the right."></p>
+<figcaption>Figure 2 of the 2014 proposal: VizDeck’s hand of charts (left) and an assembled dashboard (right).</figcaption>
+</figure>
+</div>
+<p>AREE is more modest here. It doesn’t suggest charts. Look up a gene, though, and it plots that gene’s result in every comparison where it was measured, including the ones that disagree.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/aree-gene-lookup.png" class="img-fluid figure-img" alt="AREE gene lookup for gene 128545863 showing effect sizes from 11 comparisons in six ocean acidification and salinity studies, three of them statistically significant."></p>
+<figcaption>One hard clam gene, a peptidoglycan-recognition protein, across six studies. Filled points have an adjusted p ≤ 0.05.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="what-changed" class="level2">
+<h2 class="anchored" data-anchor-id="what-changed">What changed</h2>
+<p>The 2014 plan was three years of work for teams at three universities, and much of it was software we would have had to write. AREE’s first commit was on July 6, 2026, and the site was running within months.</p>
+<p>A few things made that possible:</p>
+<ul>
+<li><strong>The database moved into the browser.</strong> DuckDB can query compressed files on an ordinary static website.</li>
+<li><strong>Language models can turn a question into a query.</strong> In 2014 we were going to curate those translations by hand.</li>
+<li><strong>AI coding tools</strong> let a small group build and test software that used to need a development team.</li>
+<li><strong>There is far more public data.</strong> The Pacific oyster genome was two years old when we wrote the proposal. Most of the studies in AREE didn’t exist yet.</li>
+</ul>
+</section>
+<section id="what-is-still-hard" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-still-hard">What is still hard</h2>
+<p>The interface got easy. The data did not. Someone still has to work out what each study measured, which samples are controls, and whether “tolerant” means the same thing in two papers. The 2014 proposal called this semantic integration and warned that it is rarely complete. That still holds.</p>
+<p>AREE also isn’t everything we proposed. It covers oysters, mussels, and clams, but not trout or catfish. It has no genetic variation data, and you can’t upload your own tables and start querying. It is also narrower by design, focused on resilience. And what it returns are statistical associations, not validated biomarkers.</p>
+<p>I would have liked to build this in 2014. But the idea held up, and an unfunded proposal turned out to be a pretty good design document.</p>
+</section>
+<section id="try-it" class="level2">
+<h2 class="anchored" data-anchor-id="try-it">Try it</h2>
+<ul>
+<li>Ask a question: <a href="https://sr320.github.io/AREE/ask.html" class="uri">https://sr320.github.io/AREE/ask.html</a></li>
+<li>Browse the evidence: <a href="https://sr320.github.io/AREE/explore.html" class="uri">https://sr320.github.io/AREE/explore.html</a></li>
+<li>See the code: <a href="https://github.com/sr320/AREE" class="uri">https://github.com/sr320/AREE</a></li>
+<li>Read more about how it works: <a href="../../../posts/sr320-aree/index.html">Introducing AREE</a></li>
+</ul>
+<p>If there is a question you wanted to ask in 2014, or a dataset we should add, let us know.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>aquaculture</category>
+  <category>oyster</category>
+  <category>bioinformatics</category>
+  <category>open science</category>
+  <category>AREE</category>
+  <guid>https://robertslab.info/posts/frontpage/sr320-genomictools-2014/</guid>
+  <pubDate>Wed, 16 Dec 2026 08:00:00 GMT</pubDate>
+  <media:content url="https://robertslab.info/posts/frontpage/sr320-genomictools-2014/then-now.png" medium="image" type="image/png" height="81" width="144"/>
+</item>
 <item>
   <title>Epigenetic Intelligence: How Organisms Track Their Environment</title>
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/frontpage/sr320-epi-intelligence/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -106,7 +240,7 @@
   <category>DNA methylation</category>
   <category>marine invertebrates</category>
   <guid>https://robertslab.info/posts/frontpage/sr320-epi-intelligence/</guid>
-  <pubDate>Sat, 31 Oct 2026 04:00:00 GMT</pubDate>
+  <pubDate>Sat, 31 Oct 2026 07:00:00 GMT</pubDate>
   <media:content url="https://robertslab.info/posts/frontpage/sr320-epi-intelligence/fig1-mechanisms.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -114,7 +248,6 @@
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/frontpage/sr320-crandall-pycno/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -149,7 +282,7 @@
   <category>disease</category>
   <category>transcriptomics</category>
   <guid>https://robertslab.info/posts/frontpage/sr320-crandall-pycno/</guid>
-  <pubDate>Wed, 23 Sep 2026 04:00:00 GMT</pubDate>
+  <pubDate>Wed, 23 Sep 2026 07:00:00 GMT</pubDate>
   <media:content url="https://robertslab.info/posts/frontpage/sr320-crandall-pycno/images/pca.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -157,7 +290,6 @@
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/frontpage/sr320-pink-peerj/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -187,7 +319,7 @@
   <category>resazurin</category>
   <category>methods</category>
   <guid>https://robertslab.info/posts/frontpage/sr320-pink-peerj/</guid>
-  <pubDate>Mon, 03 Aug 2026 04:00:00 GMT</pubDate>
+  <pubDate>Mon, 03 Aug 2026 07:00:00 GMT</pubDate>
   <media:content url="https://robertslab.info/posts/frontpage/sr320-pink-peerj/images/resazurin-assay.jpeg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -195,7 +327,6 @@
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/frontpage/sr320-deep-dive/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -220,70 +351,14 @@
   <category>coral</category>
   <category>epigenetics</category>
   <guid>https://robertslab.info/posts/frontpage/sr320-deep-dive/</guid>
-  <pubDate>Wed, 08 Jul 2026 04:00:00 GMT</pubDate>
+  <pubDate>Wed, 08 Jul 2026 07:00:00 GMT</pubDate>
   <media:content url="https://robertslab.info/posts/frontpage/sr320-deep-dive/images/clipboard-2802948026.png" medium="image" type="image/png" height="109" width="144"/>
-</item>
-<item>
-  <title>Four Undergrads, Four Home Runs: A Spring Highlight Reel</title>
-  <dc:creator>Steven Roberts</dc:creator>
-  <link>https://robertslab.info/posts/frontpage/sr320-spring-undergrads/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p>What a spring. Four undergraduates took on four wildly different questions — from sick sea stars to stressed-out oysters — and walked away with real, publishable-flavored answers. Grab a coffee; here’s the highlight reel.</p>
-<section id="hannah-nowers-cracking-the-case-of-the-wasting-sea-stars" class="level2">
-<h2 class="anchored" data-anchor-id="hannah-nowers-cracking-the-case-of-the-wasting-sea-stars">Hannah Nowers — Cracking the case of the wasting sea stars 🌟</h2>
-<p>Sea star wasting disease has wiped out 20+ species from Alaska to Baja, melting animals into goo. The obvious hypothesis: maybe the susceptible species just don’t have enough immune genes. Hannah put that idea to the test, combing through annotated sea star genomes and sorting immune genes into functional categories. The plot twist? <strong>Gene count isn’t the answer.</strong> Susceptible and resistant species carry similar immune gene arsenals — so the real story is about <em>how</em> those genes are switched on and off, not how many there are. One clean result, and suddenly the whole field is asking a better question.</p>
-<iframe src="presentations/nowers-capstone.pdf" width="100%" height="600" style="border: 1px solid #ddd;">
-</iframe>
-<p><a href="presentations/nowers-capstone.pdf">Download Hannah’s capstone presentation (PDF)</a> · <a href="presentations/nowers-capstone-paper.pdf">Read Hannah’s capstone paper (PDF)</a> · <a href="https://github.com/hannahnowers/Seastar-capstone">GitHub repo</a></p>
-</section>
-<section id="noah-ozguner-do-oysters-get-stressed-when-you-shake-them" class="level2">
-<h2 class="anchored" data-anchor-id="noah-ozguner-do-oysters-get-stressed-when-you-shake-them">Noah Ozguner — Do oysters get stressed when you shake them? 🦪</h2>
-<p>Oyster farmers “tumble” their oysters to sculpt prettier shells — but is it secretly stressing the animals out? Noah grabbed two sizes of oyster seed, gave them a 20-minute shake, and tracked their metabolism for a week with a color-changing assay. Tiny oysters? Totally unbothered. But the big ones threw a <strong>delayed metabolic curveball</strong> — no reaction at first, then a dramatic spike a full week later (p = 0.0006). Turns out bigger oysters carry a hidden energetic hangover, and it shows up on a timer.</p>
-<iframe src="presentations/ozguner-poster.pdf" width="100%" height="600" style="border: 1px solid #ddd;">
-</iframe>
-<p><a href="presentations/ozguner-poster.pdf">Download Noah’s poster (PDF)</a></p>
-</section>
-<section id="hazel-abrahamson-amerine-what-a-heatwave-does-to-an-oysters-fuel-tank" class="level2">
-<h2 class="anchored" data-anchor-id="hazel-abrahamson-amerine-what-a-heatwave-does-to-an-oysters-fuel-tank">Hazel Abrahamson-Amerine — What a heatwave does to an oyster’s fuel tank 🔥</h2>
-<p>Oysters bank energy as glycogen — their cellular savings account. Hazel asked what happens to that account during a marine heatwave. Using a glow-in-the-dark glycogen assay, they cranked oysters to 32 °C for 48 hours and watched the reserves <strong>crash</strong>. The hopeful part: give them a break from the heat, and they slowly rebuild the stash. Recovery is real — it just takes time. Next up: where in the body it happens, and whether oysters toughen up for round two.</p>
-<iframe src="presentations/abrahamson-amerine.pdf" width="100%" height="600" style="border: 1px solid #ddd;">
-</iframe>
-<p><a href="presentations/abrahamson-amerine.pdf">Download Hazel’s presentation (PDF)</a></p>
-</section>
-<section id="christina-zhang-can-oysters-be-trained-to-take-the-heat" class="level2">
-<h2 class="anchored" data-anchor-id="christina-zhang-can-oysters-be-trained-to-take-the-heat">Christina Zhang — Can oysters be trained to take the heat? 🌡️</h2>
-<p>If a heatwave hits twice, does surviving the first one help with the second? Christina tested whether oysters can be “primed” — toughened up by an earlier non-lethal heat exposure. She gave Pacific oyster seed different thermal histories (cool or hot, then cool or hot again) and read out their metabolism across a temperature gradient. The verdict: <strong>priming changes the game.</strong> Below 35 °C, primed oysters ran a calmer, lower metabolic response — a sign of tolerance — while unprimed oysters spiked. But push past 37 °C and the stress response overrides any priming benefit, and mortality climbs. Oysters can learn to take the heat, but only up to a point.</p>
-<iframe src="presentations/zhang-poster.pdf" width="100%" height="600" style="border: 1px solid #ddd;">
-</iframe>
-<p><a href="presentations/zhang-poster.pdf">Download Christina’s poster (PDF)</a></p>
-<p>Four students, four big swings, four home runs. Congrats Hannah, Noah, Hazel, and Christina — the lab is lucky to have you. 🎉</p>
-
-
-<!-- -->
-
-</section>
-
- ]]></description>
-  <category>undergraduates</category>
-  <category>sea star</category>
-  <category>oyster</category>
-  <category>research</category>
-  <guid>https://robertslab.info/posts/frontpage/sr320-spring-undergrads/</guid>
-  <pubDate>Thu, 11 Jun 2026 04:00:00 GMT</pubDate>
-  <media:content url="https://robertslab.info/img/lab-photo-20250213-edited-SJW-01.JPG" medium="image"/>
 </item>
 <item>
   <title>Decoding Coral Gene Regulation: Tensor Decomposition and Elastic Nets Meet Marine Epigenetics</title>
   <dc:creator>Steven Roberts</dc:creator>
   <link>https://robertslab.info/posts/frontpage/sr320-escience/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -358,7 +433,7 @@
   <category>machine learning</category>
   <category>ai</category>
   <guid>https://robertslab.info/posts/frontpage/sr320-escience/</guid>
-  <pubDate>Thu, 12 Mar 2026 04:00:00 GMT</pubDate>
+  <pubDate>Thu, 12 Mar 2026 07:00:00 GMT</pubDate>
   <media:content url="http://gannet.fish.washington.edu/seashell/snaps/Monosnap_Image_2026-03-12_19-26-38.png" medium="image" type="image/png"/>
 </item>
 </channel>

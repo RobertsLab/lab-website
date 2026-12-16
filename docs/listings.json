@@ -169,23 +169,24 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/frontpage/sr320-genomictools-2014/index.html",
       "/posts/frontpage/sr320-epi-intelligence/index.html",
       "/posts/frontpage/sr320-crandall-pycno/index.html",
       "/posts/frontpage/sr320-pink-peerj/index.html",
       "/posts/frontpage/sr320-deep-dive/index.html",
-      "/posts/frontpage/sr320-spring-undergrads/index.html",
       "/posts/frontpage/sr320-escience/index.html"
     ]
   },
   {
     "listing": "/posts.html",
     "items": [
+      "/posts/frontpage/sr320-genomictools-2014/index.html",
       "/posts/sr320-aree/index.html",
       "/posts/frontpage/sr320-epi-intelligence/index.html",
       "/posts/frontpage/sr320-crandall-pycno/index.html",
       "/posts/frontpage/sr320-pink-peerj/index.html",
       "/posts/frontpage/sr320-deep-dive/index.html",
-      "/posts/frontpage/sr320-spring-undergrads/index.html",
+      "/posts/sr320-spring-undergrads/index.html",
       "/posts/sr320-celeste/index.html",
       "/posts/frontpage/sr320-escience/index.html",
       "/posts/sr320-crab/index.html",
