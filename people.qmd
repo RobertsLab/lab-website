@@ -349,6 +349,17 @@ Predicting coral gene expression from miRNA, lncRNA, and DNA methylation data (E
 ::::
 :::::
 
+::::: person-grid
+:::: person-card
+::: person-name
+[Jesse Lowe](https://genefish.wordpress.com/author/jlowe50bd14a0c15/)
+:::
+::: person-role
+Oyster husbandry and water chemistry trials in the tank room and SHORE facility.
+:::
+::::
+:::::
+
 # Postdoctoral Research Associates {.section-header}
 
 ::::: person-card
