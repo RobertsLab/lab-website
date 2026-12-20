@@ -1,0 +1,23 @@
+---
+title: "The genome of the reef-building coral Pocillopora tuahiniensis from Mo'orea, French Polynesia"
+type: "article"
+author: "Jill Ashey, Samuel J White, Steven B Roberts, Hollie M Putnam"
+year: "2026"
+publication: "bioRxiv"
+preprint: "https://www.biorxiv.org/content/10.64898/2026.12.10.772932v1"
+#doi: ""
+materials: ""
+eprint: "https://www.biorxiv.org/content/10.64898/2026.12.10.772932v1.full.pdf"
+toc: FALSE
+categories:
+  - Corals
+  - Genomic Resources
+---
+
+## Citation
+
+> Ashey, J., White, S. J., Roberts, S. B., & Putnam, H. M. (2026). The genome of the reef-building coral *Pocillopora tuahiniensis* from Mo'orea, French Polynesia. *bioRxiv* 2026.12.10.772932. <https://doi.org/10.64898/2026.12.10.772932>
+
+## Abstract
+
+Reef-building corals form the structural foundation of biodiverse marine ecosystems, yet many species exhibit cryptic diversity that complicates conservation and research efforts. Among these, the recently described species of Pocillopora found across the South Pacific *Pocillopora tuahiniensis*, currently lacks a high-quality reference genome. Here, we present the de novo assembly and annotation of both the nuclear and mitochondrial genomes of *P. tuahiniensis* from Mo'orea, French Polynesia. The mitogenome was assembled as a 15,614 bp sequence encoding 12 protein-coding genes, three tRNAs, and two rRNAs. The assembled nuclear genome is 356 Mb across 1,584 contigs, with a contig N50 of 568.7 kb and 39.0% repeat content. The structural annotation identified 27,081 protein-coding genes, with 77.2% receiving functional annotation. Additionally, 127 rRNAs and 2,179 tRNAs were identified in the genome. Benchmarking Universal Single-Copy Orthologs (BUSCO) evaluation demonstrated ~97.2% completeness (91.1% single, 5.1% duplicated, 1.0% fragmented, 2.7% missing). This high-continuity *P. tuahiniensis* nuclear genome is a valuable resource that will facilitate research into cryptic species complexes and lineage-specific adaptations within the ubiquitous Indo-Pacific genus *Pocillopora*.
