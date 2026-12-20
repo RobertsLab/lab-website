@@ -1,5 +1,5 @@
 ---
-title: "Short-term mechanisms, long-term consequences: molecular effects of ocean acidification on juvenile snow crab"
+title: "Short-term mechanisms, long-term consequences: transcriptomic insights into ocean acidification tolerance and stress in juvenile snow crab"
 type: "article"
 author: "Laura H Spencer, Ingrid B. Spies, Jennifer L. Gardner, Steven B. Roberts, W. Christopher Long"
 year: "2026"
@@ -16,7 +16,7 @@ categories:
 
 ## Citation
 
-> Short-term mechanisms, long-term consequences: molecular effects of ocean acidification on juvenile snow crabLaura H Spencer, Ingrid B. Spies, Jennifer L. Gardner, Steven B. Roberts, W. Christopher Long. Frontiers in Marine Science. 2026.; doi: https://doi.org/10.3389/fmars.2026.1845346
+> Spencer, L. H., Spies, I. B., Gardner, J. L., Roberts, S. B., & Long, W. C. (2026). Short-term mechanisms, long-term consequences: transcriptomic insights into ocean acidification tolerance and stress in juvenile snow crab. *Frontiers in Marine Science* **13**, 1845346. <https://doi.org/10.3389/fmars.2026.1845346>
 
 ![](images/clipboard-1094732716.png)
 
