@@ -71,6 +71,7 @@ toc: true
       })) },
     { name: "Ariana Huffmyer",  url: "https://ahuffmyer.github.io/notebook.html",          type: "gh", repo: "AHuffmyer/ahuffmyer.github.io",  feed: "https://ahuffmyer.github.io/notebook.xml" },
     { name: "Megan Ewing",      url: "https://meganewing.github.io/mewing-notebook/",      type: "gh", repo: "meganewing/mewing-notebook" },
+    { name: "Seorim Choi",      url: "https://sechoi-dev.github.io/Seorim-LabNotebook/",   type: "gh", repo: "sechoi-dev/Seorim-LabNotebook",   feed: "https://sechoi-dev.github.io/Seorim-LabNotebook/feed.xml" },
     { name: "Jesse Lowe",       url: "https://genefish.wordpress.com/author/jlowe50bd14a0c15/",    type: "wp", login: "jlowe50bd14a0c15" },
     { name: "Hazel Abrahamson", url: "https://genefish.wordpress.com/author/hnote22/",             type: "wp", login: "hnote22" },
     { name: "Samuel Slutz",     url: "https://genefish.wordpress.com/author/samuelos1e4f4cd96e/",  type: "wp", login: "samuelos1e4f4cd96e" },
