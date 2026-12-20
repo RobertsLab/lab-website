@@ -396,18 +396,30 @@ gtag('config', 'G-CVEKGK5BS0', { 'anonymize_ip': true});
   }
 }
 
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  .course-card {
-    background: #2d3748;
-    color: #e2e8f0;
-  }
-  
-  .content-card {
-    background: #4a5568;
-    border-color: #718096;
-    color: #e2e8f0;
-  }
+/* Dark mode support: follows the site's dark-mode toggle (body.quarto-dark),
+   not the operating system setting, so cards always match the page. */
+body.quarto-dark .course-card {
+  background: #2d2d2d;
+  border: 1px solid #444;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  color: #e2e8f0;
+}
+body.quarto-dark .course-title { color: #90cdf4; }
+body.quarto-dark .course-description { color: #cbd5e0; }
+body.quarto-dark .section-header { color: #f0f0f0; }
+body.quarto-dark .content-card {
+  background: #2d2d2d;
+  border-color: #444;
+  color: #e2e8f0;
+}
+body.quarto-dark .content-title { color: #f0f0f0; }
+body.quarto-dark .content-link {
+  color: #90cdf4;
+  border-color: #2c5282;
+}
+body.quarto-dark .content-link:hover {
+  background: #3182ce;
+  color: white;
 }
 </style>
 <p>We are involved in a variety of courses. Here are a few.</p>

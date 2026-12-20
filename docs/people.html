@@ -459,18 +459,40 @@ gtag('config', 'G-CVEKGK5BS0', { 'anonymize_ip': true});
   }
 }
 
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  .person-card {
-    background: #2d3748;
-    color: #e2e8f0;
-  }
-  
-  .alumni-card {
-    background: #4a5568;
-    border-color: #718096;
-    color: #e2e8f0;
-  }
+/* Dark mode support: follows the site's dark-mode toggle (body.quarto-dark),
+   not the operating system setting, so cards always match the page. */
+body.quarto-dark .person-card {
+  background: #2d2d2d;
+  border: 1px solid #444;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  color: #e2e8f0;
+}
+body.quarto-dark .person-image { border-color: #444; }
+body.quarto-dark .person-name { color: #90cdf4; }
+body.quarto-dark .person-bio { color: #cbd5e0; }
+body.quarto-dark .person-link {
+  background: #444;
+  color: #e2e8f0;
+}
+body.quarto-dark .person-link:hover {
+  background: #3182ce;
+  color: white;
+}
+body.quarto-dark .section-header { color: #f0f0f0; }
+body.quarto-dark .alumni-card {
+  background: #2d2d2d;
+  border-color: #444;
+  color: #e2e8f0;
+}
+body.quarto-dark .alumni-name { color: #f0f0f0; }
+body.quarto-dark .alumni-category { color: #a0aec0; }
+body.quarto-dark .alumni-link {
+  color: #90cdf4;
+  border-color: #2c5282;
+}
+body.quarto-dark .alumni-link:hover {
+  background: #3182ce;
+  color: white;
 }
 </style>
 <section id="principal-investigator" class="level1">
