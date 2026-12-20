@@ -44,6 +44,16 @@ toc: true
   margin-bottom: 0.5rem;
 }
 
+.person-name a {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.person-name a:hover {
+  text-decoration: underline;
+}
+
 .person-links {
   display: flex;
   gap: 1rem;
@@ -324,6 +334,17 @@ Hazel L Abrahamson-Amerine
 :::
 ::: person-role 
 Assessing relationship of glycogen content to environmental stress and memory.
+:::
+::::
+:::::
+
+::::: person-grid
+:::: person-card
+::: person-name
+[Seorim Choi](https://sechoi-dev.github.io/Seorim-LabNotebook/)
+:::
+::: person-role
+Predicting coral gene expression from miRNA, lncRNA, and DNA methylation data (E5 Coral Project).
 :::
 ::::
 :::::
