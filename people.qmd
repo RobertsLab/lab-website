@@ -360,6 +360,28 @@ Oyster husbandry and water chemistry trials in the tank room and SHORE facility.
 ::::
 :::::
 
+::::: person-grid
+:::: person-card
+::: person-name
+Mila Stanko
+:::
+::: person-role
+Tank to Tide: Connecting Lab Stress Experiments to Real Farm Conditions.
+:::
+::::
+:::::
+
+::::: person-grid
+:::: person-card
+::: person-name
+Amelia Sie
+:::
+::: person-role
+Tank to Tide: Connecting Lab Stress Experiments to Real Farm Conditions.
+:::
+::::
+:::::
+
 # Postdoctoral Research Associates {.section-header}
 
 ::::: person-card
